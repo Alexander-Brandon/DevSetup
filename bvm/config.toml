@@ -11,6 +11,8 @@ languages = ["rust", "lua", "zig", "toml", "markdown", "bash", "json", "yaml"]
 # Neovim. Drop it once they come from Homebrew (or rustup for rust-analyzer).
 tool_path = ["~/.local/share/nvim/mason/bin"]
 
+plugins = ["changes", "debug"]
+
 [options]
 number = true
 relative_number = true
@@ -25,14 +27,21 @@ tab_stop = 2
 shift_width = 2
 expand_tab = true
 smart_indent = true
+# editor_style = "mouse"
+mouse = true
+# dock = true
 # Yanks and puts use the system clipboard. Add ",osc52" to copy through the
 # terminal instead, which also works over ssh.
 clipboard = "unnamedplus"
+# The first opencode command restarts its background service if that has died; otherwise
+# `ollama launch` gives up with "could not read OpenCode configuration".
+agents = ["claude"] 
 
 [keys.normal]
 leader = "space"
 
 # LSP: <leader>e*
+"<leader>e" = { name = "LSP" }
 "<leader>eD" = { do = "lsp.declaration", name = "Go to declaration" }
 "<leader>ed" = { do = "lsp.definition", name = "Go to definition" }
 "<leader>ef" = { do = "diagnostic.float", name = "Open diagnostic float" }
@@ -40,32 +49,127 @@ leader = "space"
 "<leader>ej" = { do = "diagnostic.next", name = "Next diagnostic" }
 "<leader>ek" = { do = "diagnostic.prev", name = "Previous diagnostic" }
 # Format: the language's formatter in languages.toml, else the server (conform's lsp_fallback)
-"<leader>fm" = { do = "lsp.format", name = "Format" }
-"<leader>F" = { do = ":set filetree!", name = "Toggle file tree" }
+"<leader>em" = { do = "lsp.format", name = "Format" }
+"<leader>ep" = { do = "diagnostic.list", name = "Problems" }
+
+# Find: <leader>f*. Typing filters; Tab marks several files; Enter opens.
+"<leader>f" = { name = "Find" }
+"<leader>ff" = { do = "find.files", name = "Files" }
+"<leader>fb" = { do = "find.buffers", name = "Open files" }
+"<leader>fg" = { do = "find.grep", name = "Grep" }
+"<leader>fs" = { do = "search.toggle", name = "Search panel" }
+"<leader>fn" = { do = "search.next_result", name = "Next result" }
+"<leader>fp" = { do = "search.prev_result", name = "Previous result" }
+"<leader>F" = { do = "filetree.toggle", name = "Toggle file tree" }
+
+# Pages in the control panel
+"<leader>P" = { do = "plugins.toggle", name = "Plugins" }
+"<leader>T" = { do = "theme.toggle", name = "Theme" }
+"<leader>S" = { do = "sessions.toggle", name = "Sessions" }
+
+# Dock: <leader>D*. With it off, those pages open in a box in the middle instead of at the side.
+"<leader>D" = { name = "Dock" }
+"<leader>DT" = { do = "dock.toggle", name = "Toggle dock" }
+"<leader>DP" = { do = "dock.pick", name = "Pick a page" }
+
+# Debugging: <leader>x*
+"<leader>x" = { name = "Debug" }
+"<leader>xb" = { do = "debug.breakpoint", name = "Breakpoint on or off" }
+"<leader>xc" = { do = "debug.continue", name = "Start or continue" }
+"<leader>xo" = { do = "debug.over", name = "Step over" }
+"<leader>xi" = { do = "debug.into", name = "Step into" }
+"<leader>xu" = { do = "debug.out", name = "Step out" }
+"<leader>xp" = { do = "debug.pause", name = "Pause" }
+"<leader>xq" = { do = "debug.stop", name = "Stop" }
+"<leader>xv" = { do = "debug.variables", name = "Variables" }
+"<leader>xw" = { do = "debug.where", name = "Where it stopped" }
+"<leader>xd" = { do = "debug.page", name = "Debugger page" }
+
 # Neovim 0.11's built-in LSP keys
 K = "lsp.hover"
 grn = "lsp.rename"
 gra = "lsp.code_action"
 grr = "lsp.references"
+gri = "lsp.implementation"
+grt = "lsp.type_definition"
 "[d" = "diagnostic.prev"
 "]d" = "diagnostic.next"
+
+# Buffers, in the row along the top: :ls lists them, :bd closes one.
+"]b" = "buffer.next"
+"[b" = "buffer.prev"
+"<leader>b" = { name = "Buffers" }
+"<leader>b1" = { do = "buffer.1", name = "Buffer 1" }
+"<leader>b2" = { do = "buffer.2", name = "Buffer 2" }
+"<leader>b3" = { do = "buffer.3", name = "Buffer 3" }
+"<leader>b4" = { do = "buffer.4", name = "Buffer 4" }
+"<leader>b5" = { do = "buffer.5", name = "Buffer 5" }
+"<leader>b6" = { do = "buffer.6", name = "Buffer 6" }
+"<leader>b7" = { do = "buffer.7", name = "Buffer 7" }
+"<leader>b8" = { do = "buffer.8", name = "Buffer 8" }
+"<leader>b9" = { do = "buffer.9", name = "Buffer 9" }
+"<leader>bd" = { do = "buffer.delete", name = "Delete buffer" }
 
 # Windows (phase 5) and line moves
 "<C-h>" = "window.left"
 "<C-j>" = "window.down"
 "<C-k>" = "window.up"
 "<C-l>" = "window.right"
+
+# Splits, under <leader>s. Closing one keeps its file open.
+"<leader>s" = { name = "Splits" }
+"<leader>sv" = { do = "window.split_right", name = "Split right" }
+"<leader>ss" = { do = "window.split_below", name = "Split below" }
+"<leader>sd" = { do = "lsp.definition_beside", name = "Definition beside" }
+"<leader>sq" = { do = "window.close", name = "Close split" }
+"<leader>so" = { do = "window.only", name = "Close the others" }
+"<leader>sr" = { do = "window.resize", name = "Resize (hjkl, Esc)" }
+"<leader>s=" = { do = "window.equal", name = "Even out sizes" }
+# Not inside a tmux that uses these itself; <leader>sr works everywhere.
+"<S-Left>" = "window.resize_left"
+"<S-Right>" = "window.resize_right"
+"<S-Up>" = "window.resize_up"
+"<S-Down>" = "window.resize_down"
 "<C-PageDown>" = "line.move_down"
 "<C-PageUp>" = "line.move_up"
 
 # Git
-"<leader>gg" = { run = "lazygit", in = "popup", name = "Lazygit" }
+"<leader>g" = { name = "Git Diff"}
+"<leader>G" = { do = "git.toggle", name = "Git" }
+"<leader>gd" = { do = "diff.toggle", name = "Compare with last commit" }
+"<leader>gu" = { do = "diff.put_back", name = "Put change back" }
 
-# The fzf-lua finders (<leader>l*) need a way to open the chosen file in bvm;
-# they wait for the picker in phase 5.
+# Several cursors, under <leader>c: each key you press then happens at all of them.
+# <leader>c. and c, start Caret mode, with one picked: moving then moves only that one, x removes it, u undoes that, Esc is done.
+"<leader>c" = { name = "Cursors" }
+"<leader>ca" = { do = "cursor.up", name = "Add above" }
+"<leader>cb" = { do = "cursor.down", name = "Add below" }
+"<leader>cd" = { do = "cursor.next_match", name = "Select word, then add next match" }
+"<leader>cD" = { do = "cursor.all_matches", name = "Add at every match" }
+"<leader>c." = { do = "cursor.next", name = "Pick next" }
+"<leader>c," = { do = "cursor.prev", name = "Pick previous" }
+"<leader>cx" = { do = "cursor.remove", name = "Remove this one" }
+"<leader>cz" = { do = "cursor.undo", name = "Undo the last cursor change" }
 
+# Quit
+"<leader>q" = { name= "Quit" } 
+"<leader>qq" = { do = ":q", name = "Quick Quit" }
+"<leader>qf" = { do = ":q!", name = "Force Quit" }
+
+# Write
+"<leader>w" = { name = "Write" }
+"<leader>wq" = { do = ":wq", name = "Write Quit" }
+"<leader>ww" = { do = ":w", name = "Write" }
 [keys.visual]
-"<leader>fm" = { do = "lsp.format", name = "Format" }
+"<leader>em" = { do = "lsp.format", name = "Format" }
+"<leader>c" = { name = "Cursors" }
+"<leader>cd" = { do = "cursor.next_match", name = "Add next match" }
+"<leader>cD" = { do = "cursor.all_matches", name = "Add at every match" }
+"<leader>cl" = { do = "cursor.lines", name = "One on each line" }
+"<leader>c." = { do = "cursor.next", name = "Pick next" }
+"<leader>c," = { do = "cursor.prev", name = "Pick previous" }
+"<leader>cx" = { do = "cursor.remove", name = "Remove this one" }
+"<leader>cz" = { do = "cursor.undo", name = "Undo the last cursor change" }
 gra = "lsp.code_action"
 
 # Completion keys are built in, as blink.cmp is set up here: Tab and Shift-Tab
@@ -73,7 +177,7 @@ gra = "lsp.code_action"
 [keys.insert]
 "<C-s>" = "lsp.signature_help"
 
-[terminal]
-# Popups use tmux when bvm runs inside it. Outside tmux, name a terminal:
-# mode = "command"
-command = ["wezterm", "cli", "spawn", "--cwd", "{cwd}", "--", "sh", "-c", "{cmd}"]
+[plugin.debug]
+adapter = "lldb-dap"
+launch = { runInTerminal = true }   # the program runs in the terminal pane (Cmd-J)
+

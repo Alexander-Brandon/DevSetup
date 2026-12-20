@@ -74,6 +74,18 @@ for f in config.toml languages.toml; do
   ln -s "$BVM_SRC/$f" "$BVM_DEST/$f"
   echo "Done: $BVM_DEST/$f -> $BVM_SRC/$f"
 done
+# Themes: the whole folder, so new ones land in this repo. Themes already in a real
+# folder there are kept, not deleted.
+if [ -L "$BVM_DEST/themes" ]; then
+  rm "$BVM_DEST/themes"
+fi
+if [ -e "$BVM_DEST/themes" ]; then
+  echo "Skipped: $BVM_DEST/themes is a real folder. Move its themes to $BVM_SRC/themes, remove it and run this again."
+else
+  mkdir -p "$BVM_SRC/themes"
+  ln -s "$BVM_SRC/themes" "$BVM_DEST/themes"
+  echo "Done: $BVM_DEST/themes -> $BVM_SRC/themes"
+fi
 if command -v bvm &>/dev/null; then
   echo "Run 'bvm grammar sync' to install the languages bvm/config.toml lists."
 fi

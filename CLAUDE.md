@@ -69,6 +69,7 @@ Config: `tmux/tmux.conf`
 Config: `bvm/config.toml` and `bvm/languages.toml` (TOML; bvm's own editor, source in `../bvm`)
 
 - `install.sh` symlinks each file into `~/.config/bvm/`; the folder itself stays real because `bvm grammar sync` writes compiled grammars to `~/.config/bvm/grammars/` and `queries/`
+- `bvm/themes/` holds themes (`<name>.toml`), linked as a folder: what bvm's theme page saves lands here, and choosing one sets `theme` in config.toml
 - After changing `languages = [...]` in config.toml, run `bvm grammar sync`
 - `bvm health` reports config problems, grammars, and which LSP servers/formatters are on PATH
 - Saving either file while bvm runs reloads it
