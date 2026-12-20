@@ -59,3 +59,21 @@ fi
 
 ln -s "$WEZTERM_SRC" "$WEZTERM_DEST"
 echo "Done: $WEZTERM_DEST -> $WEZTERM_SRC"
+
+# bvm config: link the files, not the folder, because `bvm grammar sync`
+# writes compiled grammars into ~/.config/bvm/grammars and queries/.
+BVM_SRC="$REPO_ROOT/bvm"
+BVM_DEST="$HOME/.config/bvm"
+mkdir -p "$BVM_DEST"
+for f in config.toml languages.toml; do
+  if [ -L "$BVM_DEST/$f" ]; then
+    rm "$BVM_DEST/$f"
+  elif [ -f "$BVM_DEST/$f" ]; then
+    rm "$BVM_DEST/$f"
+  fi
+  ln -s "$BVM_SRC/$f" "$BVM_DEST/$f"
+  echo "Done: $BVM_DEST/$f -> $BVM_SRC/$f"
+done
+if command -v bvm &>/dev/null; then
+  echo "Run 'bvm grammar sync' to install the languages bvm/config.toml lists."
+fi

@@ -1,0 +1,79 @@
+# bvm config, translated from this repo's Neovim setup (nvim/lua/config/options.lua, keymaps.lua).
+# scripts/install.sh links this to ~/.config/bvm/config.toml; then run `bvm grammar sync`.
+# Saving this file while bvm runs reloads it.
+
+theme = "default"
+
+# Grammars `bvm grammar sync` installs; `bvm grammar list` shows the rest.
+languages = ["rust", "lua", "zig", "toml", "markdown", "bash", "json", "yaml"]
+
+# Searched before PATH for language servers and formatters, as Mason does inside
+# Neovim. Drop it once they come from Homebrew (or rustup for rust-analyzer).
+tool_path = ["~/.local/share/nvim/mason/bin"]
+
+[options]
+number = true
+relative_number = true
+scrolloff = 8
+cursorline = true
+undo_file = true
+ignore_case = true
+smart_case = true
+incsearch = true
+hlsearch = false
+tab_stop = 2
+shift_width = 2
+expand_tab = true
+smart_indent = true
+# Yanks and puts use the system clipboard. Add ",osc52" to copy through the
+# terminal instead, which also works over ssh.
+clipboard = "unnamedplus"
+
+[keys.normal]
+leader = "space"
+
+# LSP: <leader>e*
+"<leader>eD" = { do = "lsp.declaration", name = "Go to declaration" }
+"<leader>ed" = { do = "lsp.definition", name = "Go to definition" }
+"<leader>ef" = { do = "diagnostic.float", name = "Open diagnostic float" }
+"<leader>eh" = { do = "lsp.hover", name = "Hover" }
+"<leader>ej" = { do = "diagnostic.next", name = "Next diagnostic" }
+"<leader>ek" = { do = "diagnostic.prev", name = "Previous diagnostic" }
+# Format: the language's formatter in languages.toml, else the server (conform's lsp_fallback)
+"<leader>fm" = { do = "lsp.format", name = "Format" }
+"<leader>F" = { do = ":set filetree!", name = "Toggle file tree" }
+# Neovim 0.11's built-in LSP keys
+K = "lsp.hover"
+grn = "lsp.rename"
+gra = "lsp.code_action"
+grr = "lsp.references"
+"[d" = "diagnostic.prev"
+"]d" = "diagnostic.next"
+
+# Windows (phase 5) and line moves
+"<C-h>" = "window.left"
+"<C-j>" = "window.down"
+"<C-k>" = "window.up"
+"<C-l>" = "window.right"
+"<C-PageDown>" = "line.move_down"
+"<C-PageUp>" = "line.move_up"
+
+# Git
+"<leader>gg" = { run = "lazygit", in = "popup", name = "Lazygit" }
+
+# The fzf-lua finders (<leader>l*) need a way to open the chosen file in bvm;
+# they wait for the picker in phase 5.
+
+[keys.visual]
+"<leader>fm" = { do = "lsp.format", name = "Format" }
+gra = "lsp.code_action"
+
+# Completion keys are built in, as blink.cmp is set up here: Tab and Shift-Tab
+# move, Enter accepts, Ctrl-e hides, Ctrl-Space shows or toggles the docs.
+[keys.insert]
+"<C-s>" = "lsp.signature_help"
+
+[terminal]
+# Popups use tmux when bvm runs inside it. Outside tmux, name a terminal:
+# mode = "command"
+command = ["wezterm", "cli", "spawn", "--cwd", "{cwd}", "--", "sh", "-c", "{cmd}"]

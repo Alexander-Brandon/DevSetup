@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Overview
 
-This repo manages hand-written config sets — Neovim, tmux, and WezTerm — installed via `install.sh`.
+This repo manages hand-written config sets — Neovim, tmux, WezTerm, and bvm — installed via `install.sh`.
 
 ## Installation
 
@@ -63,6 +63,16 @@ Config: `tmux/tmux.conf`
 - `prefix + r` — Reload config
 - `prefix + x` — Kill pane (no confirmation)
 - `prefix + !` — Kill all sessions except current
+
+## bvm
+
+Config: `bvm/config.toml` and `bvm/languages.toml` (TOML; bvm's own editor, source in `../bvm`)
+
+- `install.sh` symlinks each file into `~/.config/bvm/`; the folder itself stays real because `bvm grammar sync` writes compiled grammars to `~/.config/bvm/grammars/` and `queries/`
+- After changing `languages = [...]` in config.toml, run `bvm grammar sync`
+- `bvm health` reports config problems, grammars, and which LSP servers/formatters are on PATH
+- Saving either file while bvm runs reloads it
+- Mirrors the Neovim setup (with bvm's own default theme): 2-space indent, `unnamedplus`, `<leader>e*` LSP and `<C-h/j/k/l>` bindings (those actions arrive in bvm phases 4 and 5)
 
 ## Ghostty
 
