@@ -35,7 +35,7 @@ mouse = true
 clipboard = "unnamedplus"
 # The first opencode command restarts its background service if that has died; otherwise
 # `ollama launch` gives up with "could not read OpenCode configuration".
-agents = ["codex --no-alt-screen"] 
+agents = ["codex resume --last --no-alt-screen", "claude --continue"] 
 
 [keys.normal]
 leader = "space"
